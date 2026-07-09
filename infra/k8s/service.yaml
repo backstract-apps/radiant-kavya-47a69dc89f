@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: radiant-kavya-47a69dc89f-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: radiant-kavya-47a69dc89f
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

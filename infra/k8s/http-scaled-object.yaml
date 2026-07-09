@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: radiant-kavya-47a69dc89f-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-a13586-coll-bfdb28939cdd4aa784e1e6bb6966436e/ # e.g. /infallible-naveen-... radiant-kavya-47a69dc89f/
+  scaleTargetRef:
+    name: radiant-kavya-47a69dc89f-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: radiant-kavya-47a69dc89f-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
